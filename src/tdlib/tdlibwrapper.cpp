@@ -3221,3 +3221,8 @@ void TDLibWrapper::setMessageFactCheck(qlonglong chatId, qlonglong messageId, co
     if (!text.isEmpty()) request.insert(TEXT, text);
     sendRequest(request);
 }
+
+void TDLibWrapper::openMessageContent(qlonglong chatId, qlonglong messageId) {
+    LOG("Opening message content" << chatId << messageId);
+    sendRequest({{_TYPE, "openMessageContent"}, {CHAT_ID, chatId}, {MESSAGE_ID, messageId}});
+}

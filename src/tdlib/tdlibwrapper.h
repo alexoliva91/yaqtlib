@@ -475,6 +475,7 @@ public:
     Q_INVOKABLE void clearSearchedForTags(bool cashtags = false);
     Q_INVOKABLE void getCollectibleItemInfo(const QString &item, bool phone = false);
     Q_INVOKABLE void setMessageFactCheck(qlonglong chatId, qlonglong messageId, const QVariantMap &text);
+    Q_INVOKABLE void openMessageContent(qlonglong chatId, qlonglong messageId);
 
     // Synchronous functions
     Q_INVOKABLE QVariantMap getMarkdownText(const QVariantMap &formattedText);
