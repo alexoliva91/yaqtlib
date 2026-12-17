@@ -22,7 +22,7 @@ bool JumpableMessagesModel::clear() {
     startReached = endReached = false;
     emit endReachedChanged();
     emit startReachedChanged();
-    loadingChanged();
+    emit loadingChanged();
     highlightedMessageId = 0;
     return MessagesModel::clear();
 }
