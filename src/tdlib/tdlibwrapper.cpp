@@ -3214,3 +3214,10 @@ QVariantMap TDLibWrapper::getPhoneNumberInfoSync(const QString &prefix, const QS
 bool TDLibWrapper::phoneNumberIsAnonymous(const QString &phone) {
     return getPhoneNumberInfoSync(phone, "en").value(IS_ANONYMOUS).toBool();
 }
+
+void TDLibWrapper::setMessageFactCheck(qlonglong chatId, qlonglong messageId, const QVariantMap &text) {
+    LOG("Setting message fact check" << chatId << messageId);
+    QVariantMap request{{_TYPE, "setMessageFactCheck"}, {CHAT_ID, chatId}, {MESSAGE_ID, messageId}};
+    if (!text.isEmpty()) request.insert(TEXT, text);
+    sendRequest(request);
+}
