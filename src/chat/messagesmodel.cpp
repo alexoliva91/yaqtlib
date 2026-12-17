@@ -115,6 +115,12 @@ QVariantMap MessagesModel::getMessage(int index) const {
     return {};
 }
 
+qlonglong MessagesModel::getMessageId(int index) const {
+    if (index >= 0 && index < messages.size())
+        return messages.at(index)->messageId;
+    return 0;
+}
+
 QVariantList MessagesModel::getAllMessageIds() const {
     LOG("Returning all message IDs" << messageIndexMap.size());
     QVariantList result;

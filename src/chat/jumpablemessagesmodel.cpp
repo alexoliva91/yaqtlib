@@ -53,8 +53,7 @@ void JumpableMessagesModel::loadHistoryForMessage(qlonglong messageId) {
 }
 
 bool JumpableMessagesModel::loading() const {
-    // If messages isn't empty, we aren't loading
-    // Otherwise, if it is empty and both end and start is reached, means that the chat is empty for sure, meaning we have finished loading too
+    // if endReached and startReached, then chat is empty (not loading)
     return messages.isEmpty() && !endReached && !startReached;
 }
 
