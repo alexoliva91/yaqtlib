@@ -252,7 +252,9 @@ void ChatFoldersModel::handleChatFoldersUpdated(const QVariantList &newChatFolde
         }
     }
 
-    const int newMainChatListIndex = qMin(mainChatListPosition, chatFolders.length());
+    // if mainChatListPosition is out of bounds, chatFolders.length() is one past
+    // the last valid QList element so cap it to the last valid index (length() - 1)
+    const int newMainChatListIndex = qMin(mainChatListPosition, chatFolders.length() - 1);
     int oldMainChatListIndex = -1;
     for (int i=0; i < chatFolders.length(); i++)
         if (chatFolders.at(i)->type == FolderMain) {
@@ -302,15 +304,18 @@ void ChatFoldersModel::handleChatFoldersUpdated(const QVariantList &newChatFolde
                 updateChatFolderIndexAt(j);
 
             endInsertRows();
-        } else if (oldIndex != normalizedIndex) {
-            const int newIndex = qMin(normalizedIndex, chatFolders.length());
-            LOG("Moving chat folder" << id << "from" << oldIndex << "to" << newIndex);
-            //                                                              (newIndex < oldIndex) ? newIndex : (newIndex+1)??
-            beginMoveRows(QModelIndex(), oldIndex, oldIndex, QModelIndex(), (newIndex < oldIndex) ? newIndex : (newIndex+1));
-            this->chatFolders.move(oldIndex, newIndex);
-            this->chatFoldersIndexMap.insert(id, newIndex);
+        } else {
+            // same safety cap on chatFolders.length() as newMainChatListIndex, if normalizedIndex is out of bounds
+            const int newIndex = qMin(normalizedIndex, chatFolders.length() - 1);
+            if (oldIndex != newIndex) {
+                LOG("Moving chat folder" << id << "from" << oldIndex << "to" << newIndex);
+                //                                                              (newIndex < oldIndex) ? newIndex : (newIndex+1)??
+                beginMoveRows(QModelIndex(), oldIndex, oldIndex, QModelIndex(), (newIndex < oldIndex) ? newIndex : (newIndex+1));
+                this->chatFolders.move(oldIndex, newIndex);
+                this->chatFoldersIndexMap.insert(id, newIndex);
 
-            finishMove(oldIndex, newIndex);
+                finishMove(oldIndex, newIndex);
+            }
         }
     }
 
